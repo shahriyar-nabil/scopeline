@@ -10,14 +10,16 @@
 
 Scopeline is a CRM for teams that build websites, apps and custom software. It follows the work from the first enquiry to the paid invoice: leads, proposals, projects, time, support and billing.
 
-You can try it in a minute. Without any settings it runs as a demo, with sample data saved in your browser.
+## Try it
+
+You need [Node.js](https://nodejs.org) 20.9 or newer. On this page, choose **Code > Download ZIP** and unzip it, or clone the repository. Then open a terminal in that folder and run:
 
 ```sh
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. You need Node.js 20.9 or newer.
+Open http://localhost:3000. Without any settings it runs as a demo, with sample data saved in your browser.
 
 ## Screenshots
 
@@ -107,3 +109,11 @@ supabase/migrations/  Database tables, access rules and functions
 | `npm run build` | Builds it for production |
 | `npm start` | Runs the production build |
 | `npm run typecheck` | Checks the types |
+
+## License
+
+Scopeline is free software under the [GNU Affero General Public License v3.0](LICENSE). You can use, change and share it. If you share a changed version, or let people use one over a network, you must offer them its source code under the same license.
+
+The Noto Sans fonts in `public/fonts` have [their own license](public/fonts/NotoSans-LICENSE.txt).
+
+Made by [Shahriyar Nabil](https://shahriyar-nabil.pages.dev).
