@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@custom-variant nav-closed (&:where([data-nav="closed"] *));
+@custom-variant dark (&:where([data-theme="dark"] *));
+
+:root, [data-theme="light"] {
+  --page: #f4f7f7; --panel: #ffffff; --ink: #14201f; --muted: #566766; --line: #dce4e3;
+  --brand: #0b6b63; --on-brand: #ffffff; --danger: #b42318; --pick: #e2f2ef;
+  --s-new: #64748b; --s-contacted: #7a5fc0; --s-discovery: #b9770e; --s-proposal: #2f6fe4; --s-won: #17804a; --s-lost: #b0b8c4;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --page: #0c1415; --panel: #141f21; --ink: #e6eeed; --muted: #98aaa9; --line: #263638;
+  --brand: #63d0c1; --on-brand: #06211e; --danger: #ff9b90; --pick: #17353a;
+  --s-new: #94a3b8; --s-contacted: #ad97ea; --s-discovery: #e0a340; --s-proposal: #6fa0fb; --s-won: #55c288; --s-lost: #5d6a7e;
+  color-scheme: dark;
+}
+@theme inline {
+  --color-page: var(--page); --color-panel: var(--panel); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-line: var(--line); --color-brand: var(--brand); --color-on-brand: var(--on-brand);
+  --color-danger: var(--danger); --color-pick: var(--pick);
+  --font-sans: "Instrument Sans Variable", sans-serif;
+}
+@layer base {
+  body { @apply bg-page font-sans text-ink; }
+  button, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+}
+@layer components {
+  .card { @apply rounded-xl border border-line bg-panel shadow-[0_1px_2px_rgb(15_32_34/0.05)]; }
+  .field { @apply transition-colors hover:border-muted mt-1 h-10 w-full rounded-md border border-line bg-panel px-3 text-ink; }
+  .btn { @apply inline-flex h-10 items-center justify-center gap-2 rounded-md border border-line bg-panel px-4 font-medium transition hover:bg-pick active:scale-97 disabled:opacity-60; }
+  .btn-main { @apply border-transparent bg-brand text-on-brand hover:bg-brand hover:opacity-90; }
+}
+
+/* Bars grow out of their baseline. */
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes trace { from { stroke-dashoffset: 1; } }
+@keyframes step { from { opacity: 0; } }
+.grow-x { transform-origin: left; animation: grow-x 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.grow-y { transform-origin: bottom; animation: grow-y 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.trace { stroke-dasharray: 1; animation: trace 1.6s cubic-bezier(0.5, 0, 0.2, 1) both; }
+.step { animation: step 0.5s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
